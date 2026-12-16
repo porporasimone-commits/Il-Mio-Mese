@@ -380,6 +380,8 @@ let sb=null,uid=null,ready=false,cfgDirty=false,cfgT=null,suppress=false;
 const dirty=new Set(),timers={},inflight={},fns={};let cfgFn=null;let chain=Promise.resolve();
 
 const day=key=>data[key]||{};
+const hasData=key=>{const o=data[key];if(!o)return false;return Object.keys(o).some(x=>x!=='date'&&(x==='a'?Object.values(o.a||{}).some(v=>+v>0):+o[x]>0))};
+const skipDay=key=>key>TODAY||key<F||(key===TODAY&&!hasData(key));
 const VH=()=>H.filter(h=>!h.off);
 const drinks=o=>DR.reduce((t,[c])=>t+((o.a&&o.a[c])||0),0);
 const isNum=h=>h.t==='count'||h.t==='drinks';
@@ -408,7 +410,7 @@ function best(h){let b=0,c=0;for(let key=F;key<=TODAY;key=add(key,1)){if(ok(h,ke
 function ms(h,y,m){
   const n=new Date(y,m+1,0).getDate(),r={days:0,good:0,bad:0,tot:0,over:0,t:{}};
   for(let i=1;i<=n;i++){
-    const key=k(y,m,i);if(key>TODAY)break;if(key<F)continue;
+    const key=k(y,m,i);if(key>TODAY)break;if(skipDay(key))continue;
     r.days++;const o=day(key),s=stOf(h,key),v=val(h,o);
     if(s==='good')r.good++;if(s==='bad')r.bad++;r.tot+=v;if(h.p<0&&h.L&&v>h.L)r.over++;
     if(h.t==='drinks')for(const[c]of DR)r.t[c]=(r.t[c]||0)+((o.a&&o.a[c])||0);
@@ -504,7 +506,7 @@ function rDiario(){
 function rMese(){
   const n=new Date(Y,M+1,0).getDate(),[py,pmm]=pm(Y,M),vh=VH(),pn=MESI[pmm].slice(0,3).toLowerCase();
   const cons=(y,m)=>{let g=0,t=0,clean=0,dd=0;const nn=new Date(y,m+1,0).getDate();
-    for(let d=1;d<=nn;d++){const key=k(y,m,d);if(key>TODAY)break;if(key<F)continue;dd++;const s=dayScore(key);g+=s.done;t+=s.tot;if(!s.bad)clean++}
+    for(let d=1;d<=nn;d++){const key=k(y,m,d);if(key>TODAY)break;if(skipDay(key))continue;dd++;const s=dayScore(key);g+=s.done;t+=s.tot;if(!s.bad)clean++}
     return{pct:t?g/t*100:0,clean,dd}};
   const c=cons(Y,M),p=cons(py,pmm);
   const K=[['Costanza',`${Math.round(c.pct)}<span>%</span>`,delta(c.pct,p.pct,true,p.dd)],['Giorni senza eccessi',`${c.clean}<span>su ${c.dd}</span>`,delta(c.clean/(c.dd||1)*30,p.clean/(p.dd||1)*30,true,p.dd&&c.dd).replace(/[+−][\d,]+/,x=>x[0]==='+'?'meglio':'peggio')]];
@@ -579,7 +581,7 @@ function rStat(){
   $('#sTiles').innerHTML=`<p class="ct">Numeri</p><div class="tg">${T.map(([l,v,s])=>`<div><small>${l}</small><strong>${v}</strong><em>${s}</em></div>`).join('')}</div>`;
   /* weekday: from first record, last 12 weeks max */
   const wd=[0,0,0,0,0,0,0],wc=[0,0,0,0,0,0,0];let any=false;
-  for(let i=0;i<84;i++){const key=add(TODAY,-i);if(key<F)break;const di=(parse(key).getDay()+6)%7;wc[di]++;
+  for(let i=0;i<84;i++){const key=add(TODAY,-i);if(key<F)break;if(skipDay(key))continue;const di=(parse(key).getDay()+6)%7;wc[di]++;
     const s=stOf(h,key),v=isNum(h)?val(h,day(key)):(h.t==='tri'?(s==='bad'?1:0):(s==='good'||s==='bad'?1:0));if(v)any=true;wd[di]+=v}
   const wa=wd.map((s,i)=>wc[i]?s/wc[i]:0),wmax=Math.max(...wa)||1,wi=wa.indexOf(Math.max(...wa));
   const wl=v=>isNum(h)?fmt(v):Math.round(v*100)+'%';
@@ -604,10 +606,10 @@ function goTo(v,smooth=true){const i=ORD.indexOf(v);PG.scrollTo({left:i*PG.clien
 function countUp(root){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   root.querySelectorAll('.kp strong,.sv strong,.tg strong').forEach(el=>{
-    const t=el.firstChild;if(!t||t.nodeType!==3)return;const raw=t.nodeValue.trim();if(!/^[\d.,]+$/.test(raw))return;
+    const t=el.firstChild;if(!t||t.nodeType!==3)return;if(el.dataset.v===undefined)el.dataset.v=t.nodeValue.trim();const raw=el.dataset.v;if(!/^[\d.,]+$/.test(raw))return;const tok={};el._tok=tok;
     const dec=(raw.split(',')[1]||'').length,v=parseFloat(raw.replace(/\./g,'').replace(',','.'));if(!v)return;
     const t0=performance.now(),D=600;
-    const step=n=>{const q=Math.min((n-t0)/D,1),e=1-Math.pow(1-q,3);t.nodeValue=(v*e).toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(q<1&&t.isConnected)requestAnimationFrame(step)};
+    const step=n=>{if(el._tok!==tok)return;const q=Math.min((n-t0)/D,1),e=1-Math.pow(1-q,3);t.nodeValue=(v*e).toLocaleString('it-IT',{minimumFractionDigits:dec,maximumFractionDigits:dec});if(q<1&&t.isConnected)requestAnimationFrame(step);else t.nodeValue=raw};
     requestAnimationFrame(step);
   });
 }
