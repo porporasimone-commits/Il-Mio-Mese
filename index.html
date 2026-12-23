@@ -81,9 +81,10 @@ body{overflow:hidden;height:100dvh}
 @keyframes draw{to{stroke-dasharray:83 100}}
 @keyframes chk{to{stroke-dasharray:30 30}}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+#sdot{width:9px;height:9px;border-radius:50%;background:var(--dim);display:block;transition:background .3s}#sdot.ok{background:var(--acc)}#sdot.bad{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 25%,transparent)}
 .ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
 </style>
-<header class="top"><div class="in"><h1 id="vt">Diario</h1><button class="ib" id="gear" aria-label="Gestisci abitudini"><svg><use href="#t-cog"/></svg></button></div></header>
+<header class="top"><div class="in"><h1 id="vt">Diario</h1><button class="ib" id="sdotB" aria-label="Stato salvataggio"><i id="sdot"></i></button><button class="ib" id="gear" aria-label="Gestisci abitudini"><svg><use href="#t-cog"/></svg></button></div></header>
 
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="30" stroke="#1f2025" stroke-width="7.5"/><circle class="sr" cx="50" cy="50" r="30" stroke="#9cc5a1" stroke-width="7.5" pathLength="100" transform="rotate(-90 50 50)"/><path class="sc2" d="M38 50.5l9 9 16-18" stroke="#f1f1f3" stroke-width="6" pathLength="30"/></svg><p>Il mio mese</p></div>
 <div class="wrap">
@@ -443,7 +444,7 @@ function save(key){
   timers[key]=setTimeout(fns[key]=()=>{
     const body=JSON.parse(JSON.stringify(data[key]));inflight[key]=(inflight[key]||0)+1;timers[key]=null;
     chain=chain.then(()=>sb.from('mese_giorni').upsert({user_id:uid,key,data:body,updated_at:new Date().toISOString()})).then(({error})=>{if(error)throw error;$('#sync').textContent='Salvato'})
-      .catch(()=>{$('#sync').textContent='Salvataggio non riuscito, riprova'})
+      .catch(e=>{$('#sync').textContent='Salvataggio non riuscito: '+((e&&e.message)||e)})
       .finally(()=>{if(--inflight[key]===0&&!timers[key])dirty.delete(key)});
   },500);
 }
@@ -751,6 +752,7 @@ render();
 async function load(){
   const st=$('#sync');let all=[],from=0;
   for(;;){const{data:rows,error}=await sb.from('mese_giorni').select('key,data').range(from,from+999);if(error)throw error;all=all.concat(rows);if(rows.length<1000)break;from+=1000}
+  const remote=new Set(all.map(r=>r&&r.key));
   for(const r of all){
     if(!r||!r.data)continue;
     if(r.key==='config'){if(!cfgDirty&&valid(r.data.habits)){H=r.data.habits;if(okD(r.data.start))START=r.data.start;cacheCfg()}continue}
@@ -758,7 +760,7 @@ async function load(){
     data[r.key]=r.data;
   }
   F=first();cache();
-  if(!ready){ready=true;for(const key of[...dirty])save(key);if(cfgDirty)saveCfg()}
+  if(!ready){ready=true;for(const key of Object.keys(data))if(/^\d{4}-\d\d-\d\d$/.test(key)&&!remote.has(key)&&hasData(key))dirty.add(key);for(const key of[...dirty])save(key);if(cfgDirty||!remote.has('config'))saveCfg()}
   st.textContent='Sincronizzato';
   if(!document.activeElement||!document.activeElement.closest('#set'))render();
 }
@@ -769,17 +771,19 @@ async function boot(){
   const{data:{session}}=await sb.auth.getSession();
   if(!session){$('#login').hidden=false;return}
   uid=session.user.id;
-  try{await load()}catch(e){st.textContent='Sincronizzazione non riuscita, riprovo all\'apertura'}
+  try{await load()}catch(e){st.textContent='Sincronizzazione non riuscita: '+((e&&e.message)||e)}
 }
 $('#lf').addEventListener('submit',async e=>{
   e.preventDefault();$('#lerr').textContent='';
   const{data:d,error}=await sb.auth.signInWithPassword({email:$('#le').value.trim(),password:$('#lp').value});
   if(error){$('#lerr').textContent='Email o password non corretti';return}
   uid=d.user.id;$('#login').hidden=true;
-  try{await load()}catch(_){$('#sync').textContent='Sincronizzazione non riuscita'}
+  try{await load()}catch(e){$('#sync').textContent='Sincronizzazione non riuscita: '+((e&&e.message)||e)}
 });
 $('#out').addEventListener('click',async()=>{if(!sb)return;await sb.auth.signOut();uid=null;ready=false;$('#set').hidden=true;$('#login').hidden=false});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&uid)load().catch(()=>{})});
+{const st=$('#sync'),dot=$('#sdot');const upd=()=>{const t=st.textContent;dot.className=/non riuscit|solo su questo|non configurato|lenta/i.test(t)?'bad':/Sincronizzato|Salvato/.test(t)?'ok':''};new MutationObserver(upd).observe(st,{childList:true,characterData:true,subtree:true});upd();
+ $('#sdotB').addEventListener('click',()=>$('#gear').click());}
 boot();
 }
 </script>
