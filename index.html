@@ -166,7 +166,7 @@ body{overflow:hidden;height:100dvh}
 <div class="card sw" id="dCard"><div id="dIn">
 <div class="hero"><div><p class="big" id="dT">Oggi</p><p class="sub" id="dS"></p><span class="flag" id="dF"><i></i><span></span></span></div>
 <div class="ring"><svg viewBox="0 0 88 88" id="rsv"></svg><b><span id="rn">0/0<small>fatte</small></span></b></div></div>
-<div class="wk" id="wk"></div>
+<div class="wk sw" id="wk"></div>
 </div></div>
 <div class="card" id="badC"></div>
 <div class="card" id="goodC"></div>
@@ -473,6 +473,19 @@ button.tl:active,.ct2:has(.plus:active){transform:scale(.97)}
 .cx span{white-space:nowrap;overflow:visible}
 #wkC .hc,#wRows .hc,#mRows .hc,#yRows .hc{margin-top:12px}
 </style>
+<style id="brand4">
+.tl .th{display:flex;align-items:center;justify-content:space-between;width:100%}
+.tl .th .go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.tl .th .go svg{width:16px;height:16px;stroke-width:2.4}
+.ct2 .pl.top{top:12px;bottom:auto;right:12px;width:36px;height:36px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.cha .lm em{position:absolute;right:0;bottom:3px;font:600 11px Inter;font-style:normal;color:var(--warn);background:var(--card);padding:1px 6px;border-radius:6px}
+.ch{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cx{padding-top:6px;margin-top:2px}
+.cha.on .cg,.cha.on .cd{transition:left .07s linear,top .07s linear}
+.cha .cd{will-change:left,top}
+.tabs{touch-action:none}
+.wk{touch-action:pan-y}
+</style>
 <script>
 {
 /* ====== INCOLLA QUI I DATI DEL TUO PROGETTO SUPABASE (gli stessi di Tasca) ====== */
@@ -614,7 +627,7 @@ function tile(h,o){
   const p=last===h.id?' bump':'';
   if(h.t==='drinks'){
     const br=DR.filter(([c])=>o.a&&o.a[c]).map(([c,,pl])=>o.a[c]+' '+pl).join(' · ');
-    return `<button class="tl ct2${st}" data-h="${h.id}" data-a="dr" aria-label="Segna ${nm}">${ic}<span class="pl">${use('chev')}</span><span><span class="num${p}">${v}<small>${h.L?'su '+h.L:'drink'}</small></span><span class="tn">${nm}</span><span class="ts">${esc((br||'Tocca per segnare')+(lt?' · '+lt:''))}</span>${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></button>`;
+    return `<button class="tl ct2${st}" data-h="${h.id}" data-a="dr" aria-label="Segna ${nm}"><span class="th">${ic}<span class="go">${use('chev')}</span></span><span><span class="num${p}">${v}<small>${h.L?'su '+h.L:'drink'}</small></span><span class="tn">${nm}</span><span class="ts">${esc((br||'Tocca per segnare')+(lt?' · '+lt:''))}</span>${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></button>`;
   }
   return `<div class="tl ct2${st}"><button class="plus" data-h="${h.id}" data-a="+" aria-label="Più ${nm}"></button><span class="tc">${ic}<span><span class="num${p}">${v}<small>${h.L?(h.p<0?'su '+h.L:'di '+h.L):''}</small></span><span class="tn">${nm}</span>${lt?`<span class="ts">ultima alle ${lt}</span>`:''}${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></span><button class="mn" data-h="${h.id}" data-a="-" aria-label="Meno ${nm}">−</button><span class="pl">+</span></div>`;
 }
@@ -766,7 +779,7 @@ function chartHTML(pts,o){
   }else{
     body=`<div class="cb" style="--n:${n}">${pts.map(p=>{const h=p.v===null?0:o.num?Math.max(3,p.v/mx*100):(p.v?100:6);return `<i class="${p.v===null?'f':p.st}" style="height:${p.v===null?100:h}%"></i>`}).join('')}</div>`;
   }
-  const lim=o.lim?`<span class="lm" style="top:${Yv(o.lim)}%"></span>`:'';
+  const lim=o.lim?`<span class="lm" style="top:${Yv(o.lim)}%"><em>limite ${fmt(o.lim)}</em></span>`:'';
   const ax=`<div class="cx" style="--n:${n}">${pts.map((p,i)=>`<span>${o.axis?o.axis(p,i):''}</span>`).join('')}</div>`;
   const s=pts[sel]||{v:null,lab:'—'};
   const dy=sel<0?100:o.kind==='line'?Yv(s.v):(o.num?100-Math.max(3,s.v/mx*100):(s.v?0:94));
@@ -784,17 +797,24 @@ function scrubTo(a,clientX){
   d.classList.toggle('x',p.st==='bad'||!!(o.lim&&p.v>o.lim));
   hh.querySelector('.chv').textContent=o.fmt(p);hh.querySelector('.chl').textContent=p.lab;
 }
-{let A=null;
- document.addEventListener('pointerdown',e=>{const a=e.target.closest('.cha');if(!a)return;A=a;a.classList.add('on');scrubTo(a,e.clientX);try{a.setPointerCapture(e.pointerId)}catch(_){}});
- document.addEventListener('pointermove',e=>{if(A)scrubTo(A,e.clientX)});
- const up=()=>{if(A)A.classList.remove('on');A=null};
- document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);}
+{let A=null,sx=0,sy=0,mode=0,qx=null,raf=0;
+ const q=x=>{qx=x;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(A&&qx!=null)scrubTo(A,qx)})};
+ document.addEventListener('touchstart',e=>{const c=e.target.closest('.ch');if(!c)return;const t=e.touches[0];A=c.querySelector('.cha');sx=t.clientX;sy=t.clientY;mode=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!A)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+   if(mode===0){if(Math.abs(dx)>5&&Math.abs(dx)>Math.abs(dy)){mode=1;A.classList.add('on')}else if(Math.abs(dy)>8){A=null;return}else return}
+   e.preventDefault();q(t.clientX)},{passive:false});
+ document.addEventListener('touchend',e=>{if(A){if(mode===0)scrubTo(A,e.changedTouches[0].clientX);A.classList.remove('on')}A=null},{passive:true});
+ document.addEventListener('touchcancel',()=>{if(A)A.classList.remove('on');A=null},{passive:true});
+ let M2=null;
+ document.addEventListener('mousedown',e=>{const c=e.target.closest('.ch');if(!c)return;M2=c.querySelector('.cha');M2.classList.add('on');scrubTo(M2,e.clientX)});
+ document.addEventListener('mousemove',e=>{if(M2)scrubTo(M2,e.clientX)});
+ document.addEventListener('mouseup',()=>{if(M2)M2.classList.remove('on');M2=null});}
 function hCard(h,head,chart){return `<div class="card hc"><div class="hch"><span class="ico">${icon(h)}</span><div><b>${esc(h.n)}</b><small>${head}</small></div></div>${chart}</div>`}
 function dayChart(h,keys,axis){
   const pts=dayPts(h,keys),real=pts.filter(p=>p.v!==null);
   const tot=real.reduce((t,p)=>t+(isNum(h)?p.v:(p.st==='good'||p.st==='bad'?1:0)),0);
-  const head=isNum(h)?`${tot} in totale · ${real.length?fmt(tot/real.length):0} al giorno`:h.t==='tri'?`${real.filter(p=>p.st==='good').length} rispettata · ${real.filter(p=>p.st==='bad').length} sgarri`:`${tot} ${h.p>0?'fatti':'volte'} su ${real.length} giorni`;
-  return hCard(h,head,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:false,lim:isNum(h)&&h.p<0?h.L:0,fmt:p=>fmtDay(h,p),axis}));
+  const head=isNum(h)?`${tot} in totale · ${real.length?fmt(tot/real.length):0} al giorno${h.p<0&&h.L?' · limite '+h.L:''}`:h.t==='tri'?`${real.filter(p=>p.st==='good').length} rispettata · ${real.filter(p=>p.st==='bad').length} sgarri`:`${tot} ${h.p>0?'fatti':'volte'} su ${real.length} giorni`;
+  return hCard(h,head,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:false,lim:isNum(h)&&h.p<0?h.L:0,fmt:p=>p.v!==null&&isNum(h)&&h.L?`${p.v} su ${h.L}${uName(h,h.L)?' '+uName(h,h.L):''}`:fmtDay(h,p),axis}));
 }
 function rangeKPI(keys){
   let g=0,t=0,clean=0,dd=0,sig=0,dr=0;const hs=VH(),sH=hs.find(x=>x.id==='s'),aH=hs.find(x=>x.t==='drinks');
@@ -879,8 +899,10 @@ function render(){
 
 /* ---------- swipe with finger-follow ---------- */
 function swipe(card,inner,go){
+  card.addEventListener('touchstart',e=>{if(e.target.closest('.sw')!==card)return;const t=e.touches[0];card._tx=t.clientX;card._ty=t.clientY;card._tm=0},{passive:true});
+  card.addEventListener('touchmove',e=>{if(e.target.closest('.sw')!==card)return;const t=e.touches[0],dx=t.clientX-card._tx,dy=t.clientY-card._ty;if(!card._tm){if(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))card._tm=1;else if(Math.abs(dy)>6)card._tm=2}if(card._tm===1)e.preventDefault()},{passive:false});
   let x0=null,y0=0,dx=0,drag=false,w=1;
-  card.addEventListener('pointerdown',e=>{if(e.button)return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;w=card.clientWidth});
+  card.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.sw')!==card)return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;w=card.clientWidth});
   card.addEventListener('pointermove',e=>{
     if(x0===null)return;const mx=e.clientX-x0,my=e.clientY-y0;
     if(!drag){if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.2){drag=true;try{card.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(my)>10){x0=null;return}else return}
@@ -905,6 +927,8 @@ swipe($('#dCard'),()=>$('#dIn'),goDay);
 swipe($('#mCard'),()=>$('#mIn'),goMonth);
 swipe($('#sCard'),()=>$('#sIn'),goMonth);
 swipe($('#wCard'),()=>$('#wIn'),goWeek);
+function goWkDay(dir,test){let n=add(sel,7*dir);if(n>TODAY)n=TODAY;if(n<F)n=F;if(n===sel)return false;if(test)return true;sel=n;const d=parse(n);Y=d.getFullYear();M=d.getMonth();render();return true}
+swipe($('#wk'),()=>$('#wk'),goWkDay);
 swipe($('#yCard'),()=>$('#yIn'),goYear);
 
 /* ---------- drinks sheet (fixed form) ---------- */
@@ -990,6 +1014,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){flushAll()
 window.addEventListener('pagehide',flushAll);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('#toastU').addEventListener('click',()=>{if(!undo)return;const u=undo;undo=null;setDay(u.key,u.prev);$('#toast').classList.remove('on')});
+{const tb=document.querySelector('.tabs');let on=false;
+ const pick=x=>{for(const b of tb.querySelectorAll('button')){const r=b.getBoundingClientRect();if(x>=r.left&&x<r.right){if(b.dataset.v!==view)goTo(b.dataset.v);return}}};
+ tb.addEventListener('touchstart',()=>{on=true},{passive:true});
+ tb.addEventListener('touchmove',e=>{if(!on)return;e.preventDefault();pick(e.touches[0].clientX)},{passive:false});
+ tb.addEventListener('touchend',()=>{on=false},{passive:true});}
 render();
 {const t0=Date.now();let done=false;window.hideSplash=()=>{if(done)return;done=true;setTimeout(()=>{const s=$('#splash');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),500)},Math.max(0,700-(Date.now()-t0)))};setTimeout(hideSplash,0)}
 /* ---------- pager: native scroll between tabs ---------- */
