@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0d0e11">
+<meta name="theme-color" content="#0b0c0f">
 <meta name="apple-mobile-web-app-title" content="Il mio mese">
 <title>Il mio mese</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://nfrnhnoigpcqqwawzysj.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0e11;--card:#16171b;--c2:#1f2025;--line:#27282e;--ink:#f1f1f3;--mute:#8b8c94;--dim:#5c5d64;--acc:#9cc5a1;--warn:#f2b45a;--accI:#0c1a10;--bad:#ff7a6b;--D:'Inter Tight',Inter,system-ui,sans-serif;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -84,9 +84,9 @@ body{overflow:hidden;height:100dvh}
 #sdot{width:9px;height:9px;border-radius:50%;background:var(--dim);display:block;transition:background .3s}#sdot.ok{background:var(--acc)}#sdot.bad{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 25%,transparent)}
 .ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
 </style>
-<header class="top"><div class="in"><h1 id="vt">Diario</h1><button class="ib" id="sdotB" aria-label="Stato salvataggio"><i id="sdot"></i></button><button class="ib" id="gear" aria-label="Gestisci abitudini"><svg><use href="#t-cog"/></svg></button></div></header>
+<header class="top"><div class="in"><svg class="mk" viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path class="t" pathLength="1" d="M30 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M43 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M56 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M69 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t d" pathLength="1" d="M20 66L80 34" stroke="#7CE3C0" stroke-width="10"/></svg><h1 id="vt">Diario</h1><button class="ib" id="sdotB" aria-label="Stato salvataggio"><i id="sdot"></i></button><button class="ib" id="gear" aria-label="Gestisci abitudini"><svg><use href="#t-cog"/></svg></button></div></header>
 
-<div id="splash" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="30" stroke="#1f2025" stroke-width="7.5"/><circle class="sr" cx="50" cy="50" r="30" stroke="#9cc5a1" stroke-width="7.5" pathLength="100" transform="rotate(-90 50 50)"/><path class="sc2" d="M38 50.5l9 9 16-18" stroke="#f1f1f3" stroke-width="6" pathLength="30"/></svg><p>Il mio mese</p></div>
+<div id="splash" aria-hidden="true"><svg class="lg" viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path class="t" pathLength="1" d="M30 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M43 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M56 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M69 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t d" pathLength="1" d="M20 66L80 34" stroke="#7CE3C0" stroke-width="7.5"/></svg><p>Il mio mese</p></div>
 <div class="wrap">
 
 <style>
@@ -344,6 +344,39 @@ body{overflow:hidden;height:100dvh}
 <input id="lp" type="password" autocomplete="current-password" placeholder="Password" required>
 <button type="submit">Entra</button><p id="lerr"></p></form></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style id="brand">
+/* Rebranding "Tacche": grafite, gesso e menta */
+:root{--bg:#0b0c0f;--card:#15171c;--c2:#1f2128;--line:#292c34;--ink:#f5f5f7;--mute:#8f929c;--dim:#5d6069;--acc:#7ce3c0;--accI:#04241a;--bad:#ff7a66;--warn:#ffc46b;--D:'Space Grotesk','Inter Tight',Inter,system-ui,sans-serif}
+html,body{background:var(--bg)}
+.card{border-radius:24px;padding:18px}
+.big{font:700 32px/1.05 var(--D);letter-spacing:-.035em}
+.ct{font:600 13px var(--D);letter-spacing:.01em}
+.top .in{gap:10px}
+.top .mk{width:24px;height:24px;flex:none}
+.top h1{font:700 22px var(--D);letter-spacing:-.02em}
+.wrap{bottom:0}
+.wrap>section{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 28px),420px);bottom:calc(10px + env(safe-area-inset-bottom));padding-bottom:0;border:1px solid var(--line);border-radius:30px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.tabs .in{max-width:none;padding:6px}
+.tabs button{height:52px;position:relative;z-index:1;border-radius:24px;font-weight:600}
+.tabs button.on{color:var(--acc)}
+.tabs .ind{top:6px;left:6px;width:calc((100% - 12px) / 3);height:52px;display:block}
+.tabs .ind::after{content:"";display:block;width:100%;height:52px;border-radius:24px;background:var(--c2)}
+.ring circle{stroke-width:8}
+.ring b{font:700 22px/1 var(--D)}
+.wd b{font:600 15px var(--D)}
+.ico{border-radius:13px}
+.chip,.mf .chip{font-weight:600}
+.sv strong{font-weight:700;letter-spacing:-.04em}
+.kp strong,.tg strong{font-weight:700}
+.done{border-radius:16px;font-weight:700}
+#splash .lg{width:112px;height:112px;animation:none}
+#splash .t{stroke-dasharray:1 1;stroke-dashoffset:1;animation:tk .2s var(--e) forwards}
+#splash .t:nth-child(2){animation-delay:.07s}#splash .t:nth-child(3){animation-delay:.14s}#splash .t:nth-child(4){animation-delay:.21s}#splash .t.d{animation:tk .28s .32s var(--e) forwards}
+@keyframes tk{to{stroke-dashoffset:0}}
+#splash p{font:700 17px var(--D);color:var(--ink);letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){#splash .t{stroke-dashoffset:0}}
+</style>
 <script>
 {
 /* ====== INCOLLA QUI I DATI DEL TUO PROGETTO SUPABASE (gli stessi di Tasca) ====== */
@@ -738,7 +771,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){flushAll()
 window.addEventListener('pagehide',flushAll);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();
-{const t0=Date.now();let done=false;window.hideSplash=()=>{if(done)return;done=true;setTimeout(()=>{const s=$('#splash');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),500)},Math.max(0,450-(Date.now()-t0)))};setTimeout(hideSplash,0)}
+{const t0=Date.now();let done=false;window.hideSplash=()=>{if(done)return;done=true;setTimeout(()=>{const s=$('#splash');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),500)},Math.max(0,700-(Date.now()-t0)))};setTimeout(hideSplash,0)}
 /* ---------- pager: native scroll between tabs ---------- */
 {let tk=false;
  PG.addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;
