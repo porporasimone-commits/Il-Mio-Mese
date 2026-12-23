@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0f">
+<meta name="theme-color" content="#06111f">
 <meta name="apple-mobile-web-app-title" content="Il mio mese">
 <title>Il mio mese</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -55,6 +55,8 @@ body{overflow:hidden;height:100dvh}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 21h16v-8H4zM4 16c2 1.5 4-1.5 6 0s4-1.5 6 0 4-1.5 4 0M8 13v-3M12 13v-3M16 13v-3M8 7v.5M12 7v.5M16 7v.5"/></symbol>
 <symbol id="t-d" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
 <symbol id="t-m" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="18" cy="6" r="1.4"/><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/><circle cx="6" cy="18" r="1.4"/><circle cx="12" cy="18" r="1.4"/><circle cx="18" cy="18" r="1.4"/></symbol>
+<symbol id="t-w" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14.5h2M11 14.5h2M14.5 14.5h2"/></symbol>
+<symbol id="t-y" viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8M15 7h5v5"/></symbol>
 <symbol id="t-s" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V5M15 20v-9M20 20v-4"/></symbol>
 <symbol id="t-cog" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
 <symbol id="chk" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4L18.5 7.5"/></symbol>
@@ -84,9 +86,9 @@ body{overflow:hidden;height:100dvh}
 #sdot{width:9px;height:9px;border-radius:50%;background:var(--dim);display:block;transition:background .3s}#sdot.ok{background:var(--acc)}#sdot.bad{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 25%,transparent)}
 .ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
 </style>
-<header class="top"><div class="in"><svg class="mk" viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path class="t" pathLength="1" d="M30 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M43 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M56 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M69 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t d" pathLength="1" d="M20 66L80 34" stroke="#7CE3C0" stroke-width="10"/></svg><h1 id="vt">Diario</h1><button class="ib" id="sdotB" aria-label="Stato salvataggio"><i id="sdot"></i></button><button class="ib" id="gear" aria-label="Gestisci abitudini"><svg><use href="#t-cog"/></svg></button></div></header>
+<header class="top"><div class="in"><svg class="mk" viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path class="t" pathLength="1" d="M30 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M43 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M56 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t" pathLength="1" d="M69 26v48" stroke="#F5F5F7" stroke-width="10"/><path class="t d" pathLength="1" d="M20 66L80 34" stroke="#4DB8FF" stroke-width="10"/></svg><h1 id="vt">Diario</h1><button class="ib" id="sdotB" aria-label="Stato salvataggio"><i id="sdot"></i></button><button class="ib" id="gear" aria-label="Gestisci abitudini"><svg><use href="#t-cog"/></svg></button></div></header>
 
-<div id="splash" aria-hidden="true"><svg class="lg" viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path class="t" pathLength="1" d="M30 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M43 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M56 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M69 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t d" pathLength="1" d="M20 66L80 34" stroke="#7CE3C0" stroke-width="7.5"/></svg><p>Il mio mese</p></div>
+<div id="splash" aria-hidden="true"><svg class="lg" viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path class="t" pathLength="1" d="M30 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M43 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M56 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t" pathLength="1" d="M69 26v48" stroke="#F5F5F7" stroke-width="7.5"/><path class="t d" pathLength="1" d="M20 66L80 34" stroke="#4DB8FF" stroke-width="7.5"/></svg><p>Il mio mese</p></div>
 <div class="wrap">
 
 <style>
@@ -168,7 +170,7 @@ body{overflow:hidden;height:100dvh}
 </div></div>
 <div class="card" id="badC"></div>
 <div class="card" id="goodC"></div>
-<div class="card" id="wkC"></div>
+<div id="wkC"></div>
 </section>
 
 <style>
@@ -221,10 +223,14 @@ body{overflow:hidden;height:100dvh}
 .bd{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding:8px 0 16px;min-height:44px}
 .bd b{color:var(--ink);font-weight:600}
 </style>
+<section id="v-sett">
+<div class="card sw" id="wCard"><div id="wIn"></div></div>
+<div id="wRows"></div>
+</section>
 <section id="v-mese">
 <div class="card sw" id="mCard"><div id="mIn"></div></div>
 <div class="card"><p class="ct">Mappa del mese<span>tocca un giorno</span></p><div class="mf" id="mf"></div><div class="cal" id="mx"></div><div class="lg" id="lg"></div></div>
-<div class="card" id="mRows"></div>
+<div id="mRows"></div>
 </section>
 
 <style>
@@ -263,11 +269,16 @@ body{overflow:hidden;height:100dvh}
 .vbd b{color:var(--ink)}
 .empty{text-align:center;color:var(--mute);font-size:14px;padding:24px 8px}
 </style>
+<section id="v-anno">
+<div class="card sw" id="yCard"><div id="yIn"></div></div>
+<div id="yRows"></div>
+</section>
 <section id="v-stat">
 <div class="chips" id="chips"></div>
 <div class="card sw" id="sCard"><div id="sIn"></div></div>
 <div class="card" id="sTiles"></div>
 <div class="card" id="sIns"></div>
+<div class="card" id="sHr"></div>
 <div class="card" id="sWd"></div>
 <div class="card" id="sSix"></div>
 </section>
@@ -285,7 +296,9 @@ body{overflow:hidden;height:100dvh}
 <div id="toast" role="status" aria-live="polite"><span id="toastT"></span><button id="toastU">Annulla</button></div>
 <nav class="tabs"><div class="in"><span class="ind" id="ind"></span>
 <button data-v="diario" class="on"><svg><use href="#t-d"/></svg>Diario</button>
+<button data-v="sett"><svg><use href="#t-w"/></svg>Settimana</button>
 <button data-v="mese"><svg><use href="#t-m"/></svg>Mese</button>
+<button data-v="anno"><svg><use href="#t-y"/></svg>Anno</button>
 <button data-v="stat"><svg><use href="#t-s"/></svg>Statistiche</button>
 </div></nav>
 
@@ -429,6 +442,37 @@ button.tl:active,.ct2:has(.plus:active){transform:scale(.97)}
 #toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #toastU{height:36px;padding:0 14px;border-radius:18px;background:var(--bg);color:var(--acc);font-weight:700;font-size:14px;flex:none}
 </style>
+<style id="brand3">
+/* Colori "Golfo" come Tasca: blu notte, azzurro mare, corallo */
+:root{--bg:#06111f;--card:#0d1c30;--c2:#14273f;--line:#1d3452;--ink:#eef4fb;--mute:#8ba0bd;--dim:#58708e;--acc:#4db8ff;--accI:#03172b;--bad:#ff7b6b;--warn:#ffc266}
+.tl.on .ts{color:rgba(3,23,43,.72)}.tl.on .ico{background:rgba(3,23,43,.14);color:var(--accI)}.tl.on .ck2{background:var(--accI);color:var(--acc)}
+.tabs{width:min(calc(100% - 24px),480px)}
+.tabs .in{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs .ind{width:calc((100% - 12px) / 5)}
+.tabs button{font-size:10px;gap:3px}.tabs svg{width:20px;height:20px}
+.hc .hch{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.hch b{display:block;font:600 16px var(--D)}.hch small{display:block;font-size:12px;color:var(--mute)}
+.chh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;min-height:28px}
+.chv{font:700 22px var(--D);letter-spacing:-.02em;white-space:nowrap}
+.chl{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cha{position:relative;height:120px;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cha svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cha .ln{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cha .ov{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--bad);pointer-events:none}
+.cha .lm{position:absolute;left:0;right:0;border-top:1.5px dashed color-mix(in srgb,var(--warn) 70%,transparent);pointer-events:none}
+.cha .cg{position:absolute;top:-6px;bottom:0;width:0;border-left:1px solid color-mix(in srgb,var(--ink) 28%,transparent);transition:left .15s var(--e);pointer-events:none}
+.cha .cd{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--card);transition:left .15s var(--e),top .15s var(--e);pointer-events:none;z-index:2}
+.cha .cd.x{background:var(--bad)}
+.cha.on .cg,.cha.on .cd{transition:none}
+.cha.on .cd{transform:scale(1.25)}
+.cb{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;align-items:end;pointer-events:none}
+.cb i{display:block;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--ink) 10%,transparent);transition:height .35s var(--e)}
+.cb i.good{background:var(--acc)}.cb i.bad{background:var(--bad)}.cb i.mid{background:color-mix(in srgb,var(--acc) 45%,var(--c2))}
+.cb i.f{background:transparent;box-shadow:inset 0 0 0 1px var(--line);opacity:.45}
+.cx{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:8px;font-size:11px;color:var(--dim);text-align:center}
+.cx span{white-space:nowrap;overflow:visible}
+#wkC .hc,#wRows .hc,#mRows .hc,#yRows .hc{margin-top:12px}
+</style>
 <script>
 {
 /* ====== INCOLLA QUI I DATI DEL TUO PROGETTO SUPABASE (gli stessi di Tasca) ====== */
@@ -544,6 +588,7 @@ function saveCfg(){
 let undo=null,toastT=null;
 function act(key,o,h){
   undo={key,prev:JSON.parse(JSON.stringify(day(key)))};
+  if(key===TODAY){const nv=val(h,o),pv=val(h,day(key));const tk=h.t==='drinks'?'a':h.id;o.t={...(o.t||{})};let arr=[...(o.t[tk]||[])];if(!isNum(h))arr=nv?[HM()]:[];else if(nv>pv){for(let i=0;i<nv-pv;i++)arr.push(HM())}else if(nv<pv)arr=arr.slice(0,Math.max(0,arr.length-(pv-nv)));o.t[tk]=arr}
   setDay(key,o);
   const v=val(h,day(key));let t;
   if(h.t==='check')t=h.n+(v?(h.p>0?' · fatto':' · segnato'):' · tolto');
@@ -554,10 +599,10 @@ function act(key,o,h){
 }
 function tile(h,o){
   const v=val(h,o),an=last===h.id&&anOn?` an-${h.ic||'u'}`:'',puffs=an&&(h.ic==='s'||h.ic==='c')?'<i class="puff"></i><i class="puff"></i><i class="puff"></i>':'';
-  const ic=`<span class="ico${an}">${icon(h)}${puffs}</span>`,nm=esc(h.n);
+  const ic=`<span class="ico${an}">${icon(h)}${puffs}</span>`,nm=esc(h.n),tt=((o.t||{})[h.t==='drinks'?'a':h.id]||[]),lt=tt[tt.length-1];
   if(h.t==='check'){
     const s=streak(h),on=!!v,cls=on?(h.p>0?' on':' bd'):'';
-    const sub=h.p>0?(on?(s>1?`${s} giorni di fila`:'Fatto'):(s>0?`Serie di ${s} gg`:'Da fare')):(on?'Ci sei cascato':'Da evitare');
+    const sub=h.p>0?(on?(s>1?`${s} giorni di fila`:(lt?'Fatto alle '+lt:'Fatto')):(s>0?`Serie di ${s} gg`:'Da fare')):(on?'Ci sei cascato':'Da evitare');
     return `<button class="tl${cls}" data-h="${h.id}" data-a="t" aria-pressed="${on}" aria-label="${nm}">${ic}<span class="ck2">${on?use(h.p>0?'chk':'no'):''}</span><span><span class="tn">${nm}</span><span class="ts">${sub}</span></span></button>`;
   }
   if(h.t==='tri'){
@@ -569,9 +614,9 @@ function tile(h,o){
   const p=last===h.id?' bump':'';
   if(h.t==='drinks'){
     const br=DR.filter(([c])=>o.a&&o.a[c]).map(([c,,pl])=>o.a[c]+' '+pl).join(' · ');
-    return `<button class="tl ct2${st}" data-h="${h.id}" data-a="dr" aria-label="Segna ${nm}">${ic}<span class="pl">${use('chev')}</span><span><span class="num${p}">${v}<small>${h.L?'su '+h.L:'drink'}</small></span><span class="tn">${nm}</span><span class="ts">${esc(br||'Tocca per segnare')}</span>${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></button>`;
+    return `<button class="tl ct2${st}" data-h="${h.id}" data-a="dr" aria-label="Segna ${nm}">${ic}<span class="pl">${use('chev')}</span><span><span class="num${p}">${v}<small>${h.L?'su '+h.L:'drink'}</small></span><span class="tn">${nm}</span><span class="ts">${esc((br||'Tocca per segnare')+(lt?' · '+lt:''))}</span>${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></button>`;
   }
-  return `<div class="tl ct2${st}"><button class="plus" data-h="${h.id}" data-a="+" aria-label="Più ${nm}"></button><span class="tc">${ic}<span><span class="num${p}">${v}<small>${h.L?(h.p<0?'su '+h.L:'di '+h.L):''}</small></span><span class="tn">${nm}</span>${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></span><button class="mn" data-h="${h.id}" data-a="-" aria-label="Meno ${nm}">−</button><span class="pl">+</span></div>`;
+  return `<div class="tl ct2${st}"><button class="plus" data-h="${h.id}" data-a="+" aria-label="Più ${nm}"></button><span class="tc">${ic}<span><span class="num${p}">${v}<small>${h.L?(h.p<0?'su '+h.L:'di '+h.L):''}</small></span><span class="tn">${nm}</span>${lt?`<span class="ts">ultima alle ${lt}</span>`:''}${h.L?`<span class="bar2"><i style="width:${w}%"></i></span>`:''}</span></span><button class="mn" data-h="${h.id}" data-a="-" aria-label="Meno ${nm}">−</button><span class="pl">+</span></div>`;
 }
 function rDiario(){
   const dt=parse(sel),sc=dayScore(sel),dd=dt.getDate(),mn=MESI[dt.getMonth()].toLowerCase();
@@ -597,12 +642,7 @@ function rDiario(){
   $('#goodC').innerHTML=`<p class="ct">Da fare<span>${sc.done} di ${sc.tot}</span></p><div class="tg2">${g.map(h=>tile(h,o)).join('')}</div>`;
   const nums=vh.filter(h=>isNum(h)&&h.p<0);
   $('#wkC').hidden=!nums.length;
-  $('#wkC').innerHTML=`<p class="ct">Questa settimana<span>la linea è il limite</span></p><div class="wr wh"><span></span><div class="wb wbl">${WD.map(x=>`<span>${x[0]}</span>`).join('')}</div></div>`+nums.map(h=>{
-    let mx=Math.max(h.L||0,1);const vals=[];
-    for(let i=0;i<7;i++){const key=add(mon,i),v=key>TODAY||key<F?null:val(h,day(key));vals.push([key,v]);if(v>mx)mx=v}
-    const tot=vals.reduce((t,[,v])=>t+(v||0),0);
-    return `<div class="wr"><div class="wl"><b>${esc(h.n)}</b><small>${tot} in settimana</small></div><div class="wb">${h.L?`<span class="lim" style="bottom:${h.L/mx*100}%"></span>`:''}${vals.map(([key,v])=>`<i class="${v===null?'f':h.L&&v>h.L?'x':v?'m':''}${key===sel?' s':''}" style="height:${v===null?100:Math.max(6,v/mx*100)}%"></i>`).join('')}</div></div>`;
-  }).join('');
+  $('#wkC').innerHTML=nums.map(h=>dayChart(h,[...Array(7)].map((_,i)=>add(mon,i)),(p,i)=>WD[i].slice(0,1))).join('');
 }
 
 /* ---------- mese ---------- */
@@ -641,22 +681,8 @@ function rMese(){
   $('#mx').innerHTML=cal;
   $('#lg').innerHTML=one?(isNum(one)?(one.p<0?`<span><i style="background:var(--mute)"></i>Nel limite${one.L?' ('+one.L+')':''}</span><span><i style="background:var(--bad)"></i>Oltre il limite</span>`:`<span><i style="background:var(--mute)"></i>Sotto l'obiettivo</span><span><i style="background:var(--acc)"></i>Obiettivo raggiunto</span>`):one.t==='tri'?`<span><i style="background:var(--acc)"></i>Rispettata</span><span><i style="background:var(--bad)"></i>Sgarro</span>`:one.p>0?`<span><i style="background:var(--acc)"></i>Fatto</span>`:`<span><i style="background:var(--bad)"></i>Ci sei cascato</span>`)
     :`<span><i style="background:var(--acc)"></i>Fatto</span><span><i style="background:var(--mute)"></i>Nel limite</span><span><i style="background:var(--bad)"></i>Eccesso</span><span style="color:var(--dim)">pallini nell'ordine delle abitudini</span>`;
-  $('#mRows').innerHTML=`<p class="ct">Per abitudine<span>tocca per il dettaglio</span></p>`+vh.map(h=>{
-    const a=ms(h,Y,M),b=ms(h,py,pmm);let big,sm;
-    if(isNum(h)){big=`${a.tot}`;sm=`${fmt(mainNum(h,a))} ${unitS(h)} · ${delta(mainNum(h,a),mainNum(h,b),h.p>0,b.days)}`}
-    else if(h.t==='tri'){big=`${a.good} ok · ${a.bad} sgarri`;sm=`sgarri ${delta(a.bad,b.bad,false,b.days)}`}
-    else{const v=h.p>0?a.good:a.bad;big=`${v} ${v===1?'giorno':'giorni'}`;sm=delta(v,h.p>0?b.good:b.bad,h.p>0,b.days)}
-    let bars='',mx=1;
-    if(isNum(h))for(let d=1;d<=n;d++)mx=Math.max(mx,val(h,day(k(Y,M,d))),h.L||0);
-    for(let d=1;d<=n;d++){const key=k(Y,M,d),s=stOf(h,key),v=val(h,day(key));
-      const ht=key>TODAY||key<F?0:isNum(h)?v/mx*100:(s?100:8);
-      bars+=`<button class="${s}${bSel===h.id+key?' sel':''}" data-b="${key}" aria-label="${d}"${key>TODAY?' disabled':''}><i style="height:${ht}%"></i></button>`}
-    let det='Tocca una barra per vedere il giorno';
-    if(bSel&&bSel.startsWith(h.id)&&bSel.length===h.id.length+10){const key=bSel.slice(h.id.length),dt=parse(key),v=val(h,day(key)),s=stOf(h,key);
-      det=`<span>${cap(GGL[dt.getDay()])} ${dt.getDate()}</span><b>${isNum(h)?v+(h.t==='drinks'?' drink':''):h.t==='tri'?(v===1?'Rispettata':v===2?'Sgarro':'—'):(s==='good'?'Fatto':s==='bad'?'Sì':'—')}</b>`}
-    else det=`<span>${det}</span>`;
-    return `<div class="er${open===h.id?' open':''}" data-e="${h.id}"><button class="eh" aria-expanded="${open===h.id}"><span class="ico">${icon(h)}</span><span class="hn"><b>${esc(h.n)}</b></span><span class="v"><b>${big}</b><small>${sm}</small></span>${use('chev')}</button><div class="eb"><div><div class="bars" style="--n:${n}">${bars}</div><div class="bd">${det}</div></div></div></div>`;
-  }).join('');
+  const mk=[...Array(n)].map((_,i)=>k(Y,M,i+1));
+  $('#mRows').innerHTML=vh.map(h=>dayChart(h,mk,(p,i)=>(i===0||i===14||i===n-1)?String(i+1):'')).join('');
 }
 
 /* ---------- statistiche ---------- */
@@ -690,6 +716,7 @@ function rStat(){
   const wl=v=>isNum(h)?fmt(v):Math.round(v*100)+'%';
   const verb=h.t==='tri'?'sgarri':h.p>0?'ci riesci':isNum(h)?'esageri':'ci cadi';
   $('#sIns').innerHTML=`<div class="ins"><i></i><span>${any?`Il giorno in cui ${verb} di più è il <b>${WDL[wi]}</b>${isNum(h)?`, con una media di ${fmt(wa[wi])}`:''}.`:'Segna qualche giorno: qui comparirà il giorno della settimana in cui vai meglio o esageri di più.'}</span></div>`;
+  $('#sHr').innerHTML=hourCard(h);
   $('#sWd').innerHTML=`<p class="ct">Per giorno della settimana<span>ultime 12 settimane</span></p>`+WD.map((d,i)=>`<div class="hb${any&&i===wi?' hi':''}"><span>${d}</span><div class="tr"><i style="width:${wa[i]/wmax*100}%"></i></div><span>${wc[i]?wl(wa[i]):'—'}</span></div>`).join('');
   const six=[];for(let i=5;i>=0;i--){let y=Y,m=M-i;while(m<0){m+=12;y--}const r=ms(h,y,m);six.push([y,m,r.days?mainNum(h,r):0,r.days])}
   const smax=Math.max(...six.map(x=>x[2]))||1;if(vSel>5)vSel=5;
@@ -699,9 +726,130 @@ function rStat(){
 <p class="vbd">${MESI[sx[1]]} ${sx[0]}: ${sx[3]?`<b>${fmt(sx[2])}</b> ${sixT.toLowerCase()} · ${sx[3]} giorni segnati`:'nessun dato'}</p>`;
 }
 
+/* ---------- grafici con pallino scorrevole ---------- */
+const CH={};let chId=0;
+const HM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const uName=(h,v)=>h.t==='drinks'?'drink':h.id==='s'?(v===1?'sigaretta':'sigarette'):h.id==='c'?'caffè':'';
+function fmtDay(h,p){
+  if(p.v===null)return'—';
+  if(isNum(h))return `${p.v}${uName(h,p.v)?' '+uName(h,p.v):''}`;
+  if(h.t==='tri')return p.st==='good'?'Rispettata':p.st==='bad'?'Sgarro':'Non segnata';
+  if(h.p>0)return p.st==='good'?'Fatto':'Non fatto';
+  return p.st==='bad'?'Sì':'No';
+}
+function dayPts(h,keys){
+  return keys.map(key=>{const d=parse(key),out=skipDay(key),st=out?'':stOf(h,key);
+    const v=out?null:isNum(h)?val(h,day(key)):(st==='good'||st==='bad'?1:0);
+    return{v,st,key,lab:`${cap(GGL[d.getDay()])} ${d.getDate()} ${MESI[d.getMonth()].toLowerCase()}`}});
+}
+function smooth(P){
+  if(P.length<2)return P.length?`M${P[0][0]},${P[0][1]}`:'';
+  let d=`M${P[0][0]},${P[0][1]}`;
+  for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+    const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    d+=` C${c1[0].toFixed(2)},${c1[1].toFixed(2)} ${c2[0].toFixed(2)},${c2[1].toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)}`}
+  return d;
+}
+function chartHTML(pts,o){
+  const cid='c'+(++chId),n=pts.length,real=pts.map(p=>p.v).filter(v=>v!==null);
+  const mx=Math.max(1,...real,o.lim||0)*1.12;
+  const X=i=>(i+.5)/n*100,Yv=v=>100-(v/mx)*100;
+  let sel=-1;pts.forEach((p,i)=>{if(p.v!==null)sel=i});
+  if(o.sel!=null&&pts[o.sel]&&pts[o.sel].v!==null)sel=o.sel;
+  CH[cid]={pts,o,mx,X,Yv,n};
+  let body='';
+  if(o.kind==='line'){
+    const P=pts.map((p,i)=>p.v===null?null:[X(i),Yv(p.v)]).filter(Boolean);
+    const ln=smooth(P),ar=P.length?ln+` L${P[P.length-1][0]},100 L${P[0][0]},100 Z`:'';
+    body=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${cid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${ar?`<path d="${ar}" fill="url(#g${cid})"/>`:''}${ln?`<path d="${ln}" class="ln" vector-effect="non-scaling-stroke"/>`:''}</svg>`
+      +pts.map((p,i)=>p.v!==null&&o.lim&&p.v>o.lim?`<i class="ov" style="left:${X(i)}%;top:${Yv(p.v)}%"></i>`:'').join('');
+  }else{
+    body=`<div class="cb" style="--n:${n}">${pts.map(p=>{const h=p.v===null?0:o.num?Math.max(3,p.v/mx*100):(p.v?100:6);return `<i class="${p.v===null?'f':p.st}" style="height:${p.v===null?100:h}%"></i>`}).join('')}</div>`;
+  }
+  const lim=o.lim?`<span class="lm" style="top:${Yv(o.lim)}%"></span>`:'';
+  const ax=`<div class="cx" style="--n:${n}">${pts.map((p,i)=>`<span>${o.axis?o.axis(p,i):''}</span>`).join('')}</div>`;
+  const s=pts[sel]||{v:null,lab:'—'};
+  const dy=sel<0?100:o.kind==='line'?Yv(s.v):(o.num?100-Math.max(3,s.v/mx*100):(s.v?0:94));
+  return `<div class="ch"><div class="chh"><b class="chv">${sel<0?'—':o.fmt(s)}</b><span class="chl">${sel<0?'Nessun dato':esc(s.lab)}</span></div>`+
+    `<div class="cha" data-c="${cid}">${body}${lim}<span class="cg" style="left:${sel<0?-10:X(sel)}%"></span><span class="cd${s.st==='bad'||(o.lim&&s.v>o.lim)?' x':''}" style="left:${sel<0?-10:X(sel)}%;top:${dy}%"></span></div>${ax}</div>`;
+}
+function scrubTo(a,clientX){
+  const c=CH[a.dataset.c];if(!c)return;
+  const r=a.getBoundingClientRect();let i=Math.floor((clientX-r.left)/r.width*c.n);i=Math.max(0,Math.min(c.n-1,i));
+  while(i>0&&c.pts[i].v===null)i--;
+  const p=c.pts[i];if(!p||p.v===null)return;
+  const o=c.o,dy=o.kind==='line'?c.Yv(p.v):(o.num?100-Math.max(3,p.v/c.mx*100):(p.v?0:94));
+  const g=a.querySelector('.cg'),d=a.querySelector('.cd'),hh=a.previousElementSibling;
+  g.style.left=d.style.left=c.X(i)+'%';d.style.top=dy+'%';
+  d.classList.toggle('x',p.st==='bad'||!!(o.lim&&p.v>o.lim));
+  hh.querySelector('.chv').textContent=o.fmt(p);hh.querySelector('.chl').textContent=p.lab;
+}
+{let A=null;
+ document.addEventListener('pointerdown',e=>{const a=e.target.closest('.cha');if(!a)return;A=a;a.classList.add('on');scrubTo(a,e.clientX);try{a.setPointerCapture(e.pointerId)}catch(_){}});
+ document.addEventListener('pointermove',e=>{if(A)scrubTo(A,e.clientX)});
+ const up=()=>{if(A)A.classList.remove('on');A=null};
+ document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);}
+function hCard(h,head,chart){return `<div class="card hc"><div class="hch"><span class="ico">${icon(h)}</span><div><b>${esc(h.n)}</b><small>${head}</small></div></div>${chart}</div>`}
+function dayChart(h,keys,axis){
+  const pts=dayPts(h,keys),real=pts.filter(p=>p.v!==null);
+  const tot=real.reduce((t,p)=>t+(isNum(h)?p.v:(p.st==='good'||p.st==='bad'?1:0)),0);
+  const head=isNum(h)?`${tot} in totale · ${real.length?fmt(tot/real.length):0} al giorno`:h.t==='tri'?`${real.filter(p=>p.st==='good').length} rispettata · ${real.filter(p=>p.st==='bad').length} sgarri`:`${tot} ${h.p>0?'fatti':'volte'} su ${real.length} giorni`;
+  return hCard(h,head,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:false,lim:isNum(h)&&h.p<0?h.L:0,fmt:p=>fmtDay(h,p),axis}));
+}
+function rangeKPI(keys){
+  let g=0,t=0,clean=0,dd=0,sig=0,dr=0;const hs=VH(),sH=hs.find(x=>x.id==='s'),aH=hs.find(x=>x.t==='drinks');
+  for(const key of keys){if(skipDay(key))continue;dd++;const s=dayScore(key);g+=s.done;t+=s.tot;if(!s.bad)clean++;if(sH)sig+=val(sH,day(key));if(aH)dr+=val(aH,day(key))}
+  return{dd,pct:t?g/t*100:0,clean,sig,dr,sH,aH};
+}
+function kpiHTML(c,p,pl){
+  const K=[['Costanza',`${Math.round(c.pct)}<span>%</span>`,delta(c.pct,p.pct,true,p.dd)],['Giorni senza eccessi',`${c.clean}<span>su ${c.dd}</span>`,p.dd?delta(c.clean/(c.dd||1),p.clean/p.dd,true,1).replace(/[+−][\d,]+/,x=>x[0]==='+'?'meglio':'peggio'):delta(0,0,true,0)]];
+  if(c.sH)K.push([c.sH.n,`${c.sig}<span>totali</span>`,delta(c.dd?c.sig/c.dd:0,p.dd?p.sig/p.dd:0,false,p.dd)+' al giorno']);
+  if(c.aH)K.push([c.aH.n,`${c.dr}<span>drink</span>`,delta(c.dd?c.dr/c.dd*7:0,p.dd?p.dr/p.dd*7:0,false,p.dd)+' a sett.']);
+  return `<div class="kp">${K.slice(0,4).map(([l,v,s])=>`<div><small>${esc(l)}</small><strong>${v}</strong><em>${s} ${pl}</em></div>`).join('')}</div>`;
+}
+/* ---------- settimana ---------- */
+let WKS=add(TODAY,-((parse(TODAY).getDay()+6)%7));
+function rSett(){
+  const keys=[...Array(7)].map((_,i)=>add(WKS,i)),pk=[...Array(7)].map((_,i)=>add(WKS,i-7));
+  const a=parse(keys[0]),b=parse(keys[6]);
+  const lab=a.getMonth()===b.getMonth()?`${a.getDate()} – ${b.getDate()} ${MESI[b.getMonth()].toLowerCase()}`:`${a.getDate()} ${MESI[a.getMonth()].slice(0,3).toLowerCase()} – ${b.getDate()} ${MESI[b.getMonth()].slice(0,3).toLowerCase()}`;
+  const c=rangeKPI(keys),p=rangeKPI(pk);
+  $('#wIn').innerHTML=`<p class="big">${WKS===add(TODAY,-((parse(TODAY).getDay()+6)%7))?'Questa settimana':'Settimana'}</p><p class="sub">${lab} · scorri per cambiare settimana</p>${kpiHTML(c,p,'vs sett. prima')}`;
+  $('#wRows').innerHTML=VH().map(h=>dayChart(h,keys,(p,i)=>WD[i].slice(0,1))).join('');
+}
+function goWeek(dir,test){const n=add(WKS,7*dir);if(n>TODAY||add(n,6)<F)return false;if(test)return true;WKS=n;countNext=true;render();return true}
+/* ---------- anno ---------- */
+let YR=now.getFullYear();
+function rAnno(){
+  const keys=[];for(let m=0;m<12;m++){const n=new Date(YR,m+1,0).getDate();for(let d=1;d<=n;d++)keys.push(k(YR,m,d))}
+  const pk=[];for(let m=0;m<12;m++){const n=new Date(YR-1,m+1,0).getDate();for(let d=1;d<=n;d++)pk.push(k(YR-1,m,d))}
+  const c=rangeKPI(keys),p=rangeKPI(pk);
+  $('#yIn').innerHTML=`<p class="big">${YR}</p><p class="sub">${c.dd} ${c.dd===1?'giorno segnato':'giorni segnati'} · scorri per cambiare anno</p>${kpiHTML(c,p,'vs anno prima')}`;
+  $('#yRows').innerHTML=VH().map(h=>{
+    const pts=[...Array(12)].map((_,m)=>{const r=ms(h,YR,m);return{v:r.days?mainNum(h,r):null,st:'',lab:`${MESI[m]} ${YR}`,days:r.days,r}});
+    const real=pts.filter(x=>x.v!==null);
+    const f=x=>isNum(h)?`${fmt(x.v)} ${h.t==='drinks'?'a settimana':'al giorno'}`:`${x.v} ${x.v===1?'giorno':'giorni'}${h.t==='tri'?' di sgarro':''}`;
+    const head=real.length?(isNum(h)?`media dell'anno ${fmt(real.reduce((t,x)=>t+x.r.tot,0)/Math.max(1,real.reduce((t,x)=>t+x.r.days,0))*(h.t==='drinks'?7:1))} ${h.t==='drinks'?'a sett.':'al giorno'}`:`${real.reduce((t,x)=>t+x.v,0)} giorni nell'anno`):'nessun dato';
+    return hCard(h,head,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:true,lim:isNum(h)&&h.p<0&&h.L?(h.t==='drinks'?h.L*7:h.L):0,fmt:f,axis:(x,i)=>MESI[i][0]}));
+  }).join('');
+}
+function goYear(dir,test){const y=YR+dir;if(y>now.getFullYear()||`${y}-12-31`<F)return false;if(test)return true;YR=y;countNext=true;render();return true}
+/* ---------- orari ---------- */
+function hourCard(h){
+  const hrs=new Array(24).fill(0),firsts=[];let days=0;
+  for(let i=0;i<90;i++){const key=add(TODAY,-i);if(key<F)break;const ts=((day(key).t)||{})[h.id];if(ts&&ts.length){days++;for(const x of ts){const hh=+String(x).slice(0,2);if(hh>=0&&hh<24)hrs[hh]++}firsts.push(String(ts.slice().sort()[0]))}}
+  if(!days)return `<p class="ct">Orari<span>ultimi 3 mesi</span></p><p class="empty">Da ora l'app salva l'ora di ogni tocco. Qui vedrai in che fascia ${h.p>0?'lo fai':'ci cadi'} di più.</p>`;
+  const pk=hrs.indexOf(Math.max(...hrs));
+  const avg=firsts.reduce((t,x)=>t+(+x.slice(0,2))*60+(+x.slice(3,5)),0)/firsts.length;
+  const fm=`${Math.floor(avg/60)}:${pad(Math.round(avg%60))}`;
+  const pts=hrs.map((v,i)=>({v,st:i===pk?'good':'mid',lab:`dalle ${i} alle ${(i+1)%24||24}`}));
+  return `<p class="ct">Orari<span>ultimi 3 mesi · ${days} ${days===1?'giorno':'giorni'}</span></p><div class="ins"><i></i><span>Soprattutto <b>tra le ${pk} e le ${(pk+1)%24||24}</b>${isNum(h)?`. La prima del giorno, in media, alle <b>${fm}</b>`:`, di solito verso le <b>${fm}</b>`}.</span></div>`
+    +chartHTML(pts,{kind:'bar',num:true,sel:pk,fmt:p=>`${p.v} ${p.v===1?'volta':'volte'}`,axis:(p,i)=>i%6===0?String(i):''});
+}
+
 /* ---------- render ---------- */
-const TI={diario:'Diario',mese:'Mese',stat:'Statistiche'};
-let pv='diario',countNext=false;const ORD=['diario','mese','stat'];
+const TI={diario:'Diario',sett:'Settimana',mese:'Mese',anno:'Anno',stat:'Statistiche'};
+let pv='diario',countNext=false;const ORD=['diario','sett','mese','anno','stat'];
 const PG=document.querySelector('.wrap'),TOPB=document.querySelector('.top'),stale={};
 function sec(v){return $('#v-'+v)}
 function setView(v){view=v;pv=v;$('#vt').textContent=TI[v];document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));TOPB.classList.toggle('sc',sec(v).scrollTop>8);if(stale[v]){countNext=true;render()}else if(v!=='diario')countUp(sec(v))}
@@ -721,7 +869,7 @@ function render(){
   if(view!==pv){pv=view;TOPB.classList.toggle('sc',sec(view).scrollTop>8)}
   const tb=[...document.querySelectorAll('.tabs button')];
   tb.forEach(b=>b.classList.toggle('on',b.dataset.v===view));
-  const R={diario:rDiario,mese:rMese,stat:rStat};R[view]();stale[view]=false;
+  const R={diario:rDiario,sett:rSett,mese:rMese,anno:rAnno,stat:rStat};R[view]();stale[view]=false;
   for(const v of ORD)if(v!==view)stale[v]=true;
   clearTimeout(window._bgT);window._bgT=setTimeout(()=>{for(const v of ORD)if(stale[v]&&v!==view){const keep=view;view=v;R[v]();view=keep;stale[v]=false}},250);
   if(countNext){countNext=false;if(view!=='diario')countUp($('#v-'+view))}
@@ -756,6 +904,8 @@ function goMonth(dir,test){let y=Y,m=M+dir;if(m<0){m=11;y--}if(m>11){m=0;y++}if(
 swipe($('#dCard'),()=>$('#dIn'),goDay);
 swipe($('#mCard'),()=>$('#mIn'),goMonth);
 swipe($('#sCard'),()=>$('#sIn'),goMonth);
+swipe($('#wCard'),()=>$('#wIn'),goWeek);
+swipe($('#yCard'),()=>$('#yIn'),goYear);
 
 /* ---------- drinks sheet (fixed form) ---------- */
 let dKey=null;
@@ -846,7 +996,7 @@ render();
 {let tk=false;
  PG.addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;
    const x=PG.scrollLeft/(PG.clientWidth||1);$('#ind').style.transform=`translateX(${x*100}%)`;
-   const v=ORD[Math.max(0,Math.min(2,Math.round(x)))];
+   const v=ORD[Math.max(0,Math.min(ORD.length-1,Math.round(x)))];
    if(v!==view)setView(v)})},{passive:true});
  for(const v of ORD)sec(v).addEventListener('scroll',e=>{if(v===view)TOPB.classList.toggle('sc',e.target.scrollTop>8)},{passive:true});
  window.addEventListener('resize',()=>{PG.scrollLeft=ORD.indexOf(view)*PG.clientWidth});}
