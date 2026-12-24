@@ -170,7 +170,6 @@ body{overflow:hidden;height:100dvh}
 </div></div>
 <div class="card" id="badC"></div>
 <div class="card" id="goodC"></div>
-<div id="wkC"></div>
 </section>
 
 <style>
@@ -678,8 +677,7 @@ function rDiario(){
   $('#badC').innerHTML=`<p class="ct">Da limitare<span>${sc.bad?sc.bad+' oltre il limite':'tocca per aggiungere · tieni premuto +5'}</span></p><div class="tg2">${b.map(h=>tile(h,o)).join('')}</div>`;
   $('#goodC').innerHTML=`<p class="ct">Da fare<span>${sc.done} di ${sc.tot}</span></p><div class="tg2">${g.map(h=>tile(h,o)).join('')}</div>`;
   const nums=vh.filter(h=>isNum(h)&&h.p<0);
-  $('#wkC').hidden=!nums.length;
-  $('#wkC').innerHTML=nums.map(h=>dayChart(h,[...Array(7)].map((_,i)=>add(mon,i)),(p,i)=>WD[i].slice(0,1))).join('');
+
 }
 
 /* ---------- mese ---------- */
@@ -799,7 +797,7 @@ function chartHTML(pts,o){
   if(o.kind==='line'){
     const P=pts.map((p,i)=>p.v===null?null:[X(i),Yv(p.v)]).filter(Boolean);
     const ln=smooth(P),ar=P.length?ln+` L${P[P.length-1][0]},100 L${P[0][0]},100 Z`:'';
-    body=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${cid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${ar?`<path d="${ar}" fill="url(#g${cid})"/>`:''}${ln?`<path d="${ln}" class="ln" vector-effect="non-scaling-stroke"/>`:''}</svg>`
+    body=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${cid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${ar?`<path d="${ar}" fill="url(#g${cid})" stroke="none"/>`:''}${ln?`<path d="${ln}" class="ln" vector-effect="non-scaling-stroke"/>`:''}</svg>`
       +pts.map((p,i)=>p.v!==null&&o.lim&&p.v>o.lim?`<i class="ov" style="left:${X(i)}%;top:${Yv(p.v)}%"></i>`:'').join('');
   }else{
     body=`<div class="cb" style="--n:${n}">${pts.map(p=>{const h=p.v===null?0:o.num?Math.max(3,p.v/mx*100):(p.v?100:6);return `<i class="${p.v===null?'f':(o.num&&o.lim?(p.v>o.lim?'bad':(p.st||'mid')):p.st)}" style="height:${p.v===null?100:h}%"></i>`}).join('')}</div>`;
