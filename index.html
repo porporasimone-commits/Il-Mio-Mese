@@ -489,6 +489,9 @@ button.tl:active,.ct2:has(.plus:active){transform:scale(.97)}
 .wk{touch-action:pan-y}
 </style>
 <style id="brand5">
+.cha .lm{z-index:3}
+.cha .lm em{left:0;right:auto;bottom:4px;box-shadow:0 0 0 3px var(--card)}
+.cha .lm em.dn{bottom:auto;top:4px}
 .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
 .tabs{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--card) 96%,var(--bg))}
 .wrap>section{contain:layout paint style}
@@ -782,6 +785,7 @@ function smooth(P){
 }
 function chartHTML(pts,o){
   const cid='c'+(++chId),n=pts.length,real=pts.map(p=>p.v).filter(v=>v!==null);
+  if(o.kind==='line'&&real.length<2)o={...o,kind:'bar',num:true};
   const mx=Math.max(1,...real,o.lim||0)*1.12;
   const X=i=>(i+.5)/n*100,Yv=v=>100-(v/mx)*100;
   let sel=-1;pts.forEach((p,i)=>{if(p.v!==null)sel=i});
@@ -794,9 +798,9 @@ function chartHTML(pts,o){
     body=`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${cid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--acc);stop-opacity:0"/></linearGradient></defs>${ar?`<path d="${ar}" fill="url(#g${cid})"/>`:''}${ln?`<path d="${ln}" class="ln" vector-effect="non-scaling-stroke"/>`:''}</svg>`
       +pts.map((p,i)=>p.v!==null&&o.lim&&p.v>o.lim?`<i class="ov" style="left:${X(i)}%;top:${Yv(p.v)}%"></i>`:'').join('');
   }else{
-    body=`<div class="cb" style="--n:${n}">${pts.map(p=>{const h=p.v===null?0:o.num?Math.max(3,p.v/mx*100):(p.v?100:6);return `<i class="${p.v===null?'f':p.st}" style="height:${p.v===null?100:h}%"></i>`}).join('')}</div>`;
+    body=`<div class="cb" style="--n:${n}">${pts.map(p=>{const h=p.v===null?0:o.num?Math.max(3,p.v/mx*100):(p.v?100:6);return `<i class="${p.v===null?'f':(o.num&&o.lim?(p.v>o.lim?'bad':(p.st||'mid')):p.st)}" style="height:${p.v===null?100:h}%"></i>`}).join('')}</div>`;
   }
-  const lim=o.lim?`<span class="lm" style="top:${Yv(o.lim)}%"><em>limite ${fmt(o.lim)}</em></span>`:'';
+  const lim=o.lim?`<span class="lm" style="top:${Yv(o.lim)}%"><em class="${Yv(o.lim)<20?'dn':''}">limite ${fmt(o.lim)}</em></span>`:'';
   const ax=`<div class="cx" style="--n:${n}">${pts.map((p,i)=>`<span>${o.axis?o.axis(p,i):''}</span>`).join('')}</div>`;
   const s=pts[sel]||{v:null,lab:'—'};
   const dy=sel<0?100:o.kind==='line'?Yv(s.v):(o.num?100-Math.max(3,s.v/mx*100):(s.v?0:94));
@@ -881,7 +885,7 @@ function rAnno(){
     const f=x=>isNum(h)?`${fmt(x.v)} ${h.t==='drinks'?'a settimana':'al giorno'}`:`${x.v} ${x.v===1?'giorno':'giorni'}${h.t==='tri'?' di sgarro':''}`;
     const head=real.length?(isNum(h)?`media dell'anno ${fmt(real.reduce((t,x)=>t+x.r.tot,0)/Math.max(1,real.reduce((t,x)=>t+x.r.days,0))*(h.t==='drinks'?7:1))} ${h.t==='drinks'?'a sett.':'al giorno'}`:`${real.reduce((t,x)=>t+x.v,0)} giorni nell'anno`):'nessun dato';
     let ext='';if(real.length>1){const hi=real.reduce((a,b)=>b.v>a.v?b:a),lo=real.reduce((a,b)=>b.v<a.v?b:a);const worse=(isNum(h)&&h.p<0)||h.t==='tri'||(h.t==='check'&&h.p<0);ext=worse?` · peggiore ${hi.lab.split(' ')[0].toLowerCase()}, migliore ${lo.lab.split(' ')[0].toLowerCase()}`:` · migliore ${hi.lab.split(' ')[0].toLowerCase()}`}
-    return hCard(h,head+ext,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:true,lim:isNum(h)&&h.p<0&&h.L?(h.t==='drinks'?h.L*7:h.L):0,fmt:f,axis:(x,i)=>MESI[i][0]}));
+    return hCard(h,head+ext,chartHTML(pts,{kind:'bar',num:true,lim:isNum(h)&&h.p<0&&h.L?(h.t==='drinks'?h.L*7:h.L):0,fmt:f,axis:(x,i)=>MESI[i][0]}));
   }).join('');
 }
 function goYear(dir,test){const y=YR+dir;if(y>now.getFullYear()||`${y}-12-31`<F)return false;if(test)return true;YR=y;countNext=true;render();return true}
