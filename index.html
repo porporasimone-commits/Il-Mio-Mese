@@ -490,7 +490,11 @@ button.tl:active,.ct2:has(.plus:active){transform:scale(.97)}
 </style>
 <style id="brand5">
 .cha .lm{z-index:3}
-.cha .lm em{left:0;right:auto;bottom:4px;box-shadow:0 0 0 3px var(--card)}
+.cha .lm em{left:auto;right:0;bottom:4px;box-shadow:0 0 0 3px var(--card);transition:opacity .2s}
+.cha .lm.fade em{opacity:.12}
+.cha .lm.fade{opacity:.35}
+.cha .lm{transition:opacity .2s}
+.cha .cd{z-index:5}
 .cha .lm em.dn{bottom:auto;top:4px}
 .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
 .tabs{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--card) 96%,var(--bg))}
@@ -800,7 +804,8 @@ function chartHTML(pts,o){
   }else{
     body=`<div class="cb" style="--n:${n}">${pts.map(p=>{const h=p.v===null?0:o.num?Math.max(3,p.v/mx*100):(p.v?100:6);return `<i class="${p.v===null?'f':(o.num&&o.lim?(p.v>o.lim?'bad':(p.st||'mid')):p.st)}" style="height:${p.v===null?100:h}%"></i>`}).join('')}</div>`;
   }
-  const lim=o.lim?`<span class="lm" style="top:${Yv(o.lim)}%"><em class="${Yv(o.lim)<20?'dn':''}">limite ${fmt(o.lim)}</em></span>`:'';
+  const near0=o.lim&&sel>=0&&X(sel)>70&&Math.abs((sel<0?0:(o.kind==='line'?Yv(pts[sel].v):(o.num?100-Math.max(3,pts[sel].v/mx*100):(pts[sel].v?0:94))))-Yv(o.lim))<24;
+  const lim=o.lim?`<span class="lm${near0?' fade':''}" style="top:${Yv(o.lim)}%"><em class="${Yv(o.lim)<20?'dn':''}">limite ${fmt(o.lim)}</em></span>`:'';
   const ax=`<div class="cx" style="--n:${n}">${pts.map((p,i)=>`<span>${o.axis?o.axis(p,i):''}</span>`).join('')}</div>`;
   const s=pts[sel]||{v:null,lab:'—'};
   const dy=sel<0?100:o.kind==='line'?Yv(s.v):(o.num?100-Math.max(3,s.v/mx*100):(s.v?0:94));
@@ -816,6 +821,7 @@ function scrubTo(a,clientX){
   const g=a.querySelector('.cg'),d=a.querySelector('.cd'),hh=a.previousElementSibling;
   g.style.left=d.style.left=c.X(i)+'%';d.style.top=dy+'%';
   d.classList.toggle('x',p.st==='bad'||!!(o.lim&&p.v>o.lim));
+  const lm=a.querySelector('.lm');if(lm){const w=a.clientWidth||300;lm.classList.toggle('fade',(100-c.X(i))*w/100<90&&Math.abs(dy-c.Yv(o.lim))<24)}
   hh.querySelector('.chv').textContent=o.fmt(p);hh.querySelector('.chl').textContent=p.lab;
 }
 {let A=null,sx=0,sy=0,mode=0,qx=null,raf=0;
