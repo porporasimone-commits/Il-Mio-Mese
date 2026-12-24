@@ -271,16 +271,18 @@ body{overflow:hidden;height:100dvh}
 </style>
 <section id="v-anno">
 <div class="card sw" id="yCard"><div id="yIn"></div></div>
+<div class="card"><p class="ct">L'anno a colpo d'occhio<span>tocca un giorno</span></p><div class="mf" id="yf"></div><div id="yhm"></div><div class="lg" id="ylg"></div></div>
 <div id="yRows"></div>
 </section>
 <section id="v-stat">
-<div class="chips" id="chips"></div>
+<div class="sg2"><div class="smain">
 <div class="card sw" id="sCard"><div id="sIn"></div></div>
 <div class="card" id="sTiles"></div>
 <div class="card" id="sIns"></div>
 <div class="card" id="sHr"></div>
 <div class="card" id="sWd"></div>
 <div class="card" id="sSix"></div>
+</div><nav class="rail" id="chips" aria-label="Scegli abitudine"></nav></div>
 </section>
 </div>
 
@@ -486,6 +488,21 @@ button.tl:active,.ct2:has(.plus:active){transform:scale(.97)}
 .tabs{touch-action:none}
 .wk{touch-action:pan-y}
 </style>
+<style id="brand5">
+.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.tabs{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--card) 96%,var(--bg))}
+.wrap>section{contain:layout paint style}
+.card{contain:content}
+.sg2{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:10px;align-items:start}
+.rail{position:sticky;top:12px;margin-top:12px;display:flex;flex-direction:column;gap:1px;padding:5px 3px;max-height:calc(100dvh - 190px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:hidden;border-radius:24px;background:var(--card);touch-action:none;user-select:none;-webkit-user-select:none}
+.ri{display:grid;justify-items:center;gap:2px;padding:3px 0;border-radius:16px;font-size:9.5px;font-weight:600;color:var(--mute);transition:color .2s}
+.ri .ico{width:34px;height:34px;border-radius:12px;background:var(--c2);transition:background .2s,color .2s}
+.ri.on{color:var(--ink)}.ri.on .ico{background:var(--acc);color:var(--accI)}
+.rn{max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yr{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;margin:4px 0}
+.yr>span{font-size:11px;color:var(--dim)}
+.dots .e{visibility:hidden}.dots .mid{background:var(--mute)}#yhm .dots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px}#yhm .dots>*{display:block;width:100%;aspect-ratio:1;border-radius:50%;padding:0}#yhm .dots .t{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}#yhm .dots button{background:color-mix(in srgb,var(--ink) 10%,transparent)}#yhm .dots .good{background:var(--acc)}#yhm .dots .bad{background:var(--bad)}#yhm .dots .mid{background:var(--mute)}#yhm .dots .f{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}#yhm .dots .n{opacity:.45}
+</style>
 <script>
 {
 /* ====== INCOLLA QUI I DATI DEL TUO PROGETTO SUPABASE (gli stessi di Tasca) ====== */
@@ -524,7 +541,7 @@ const dirty=new Set(),timers={},inflight={},fns={};let cfgFn=null;let chain=Prom
 
 const day=key=>data[key]||{};
 const hasData=key=>{const o=data[key];if(!o)return false;return Object.keys(o).some(x=>x!=='date'&&(x==='a'?Object.values(o.a||{}).some(v=>+v>0):+o[x]>0))};
-const skipDay=key=>key>TODAY||key<F||(key===TODAY&&!hasData(key));
+const skipDay=key=>key>TODAY||key<F;
 const VH=()=>H.filter(h=>!h.off);
 const drinks=o=>DR.reduce((t,[c])=>t+((o.a&&o.a[c])||0),0);
 const isNum=h=>h.t==='count'||h.t==='drinks';
@@ -702,7 +719,7 @@ function rMese(){
 function rStat(){
   const vh=VH();if(!vh.find(h=>h.id===sh))sh=(vh[0]||{}).id;
   const h=vh.find(x=>x.id===sh);
-  $('#chips').innerHTML=vh.map(x=>`<button class="chip${x.id===sh?' on':''}" data-s="${x.id}">${x.ic?use('i-'+x.ic):''}${esc(x.n)}</button>`).join('');
+  $('#chips').innerHTML=vh.map(x=>`<button class="ri${x.id===sh?' on':''}" data-s="${x.id}" aria-label="${esc(x.n)}" aria-pressed="${x.id===sh}"><span class="ico">${icon(x)}</span><span class="rn">${esc(x.n.split(/[ ,]/)[0].slice(0,9))}</span></button>`).join('');
   if(!h){$('#sIn').innerHTML='<p class="empty">Nessuna abitudine attiva</p>';return}
   const[py,pmm]=pm(Y,M),a=ms(h,Y,M),b=ms(h,py,pmm),pn=MESI[pmm].toLowerCase();
   const mn=mainNum(h,a);
@@ -839,18 +856,32 @@ function rSett(){
 }
 function goWeek(dir,test){const n=add(WKS,7*dir);if(n>TODAY||add(n,6)<F)return false;if(test)return true;WKS=n;countNext=true;render();return true}
 /* ---------- anno ---------- */
-let YR=now.getFullYear();
+let YR=now.getFullYear(),yH='all';
 function rAnno(){
   const keys=[];for(let m=0;m<12;m++){const n=new Date(YR,m+1,0).getDate();for(let d=1;d<=n;d++)keys.push(k(YR,m,d))}
   const pk=[];for(let m=0;m<12;m++){const n=new Date(YR-1,m+1,0).getDate();for(let d=1;d<=n;d++)pk.push(k(YR-1,m,d))}
   const c=rangeKPI(keys),p=rangeKPI(pk);
   $('#yIn').innerHTML=`<p class="big">${YR}</p><p class="sub">${c.dd} ${c.dd===1?'giorno segnato':'giorni segnati'} · scorri per cambiare anno</p>${kpiHTML(c,p,'vs anno prima')}`;
+  {const vh=VH();if(yH!=='all'&&!vh.find(h=>h.id===yH))yH='all';const one=vh.find(h=>h.id===yH);
+   $('#yf').innerHTML=`<button class="chip${yH==='all'?' on':''}" data-y="all">Tutte</button>`+vh.map(h=>`<button class="chip${yH===h.id?' on':''}" data-y="${h.id}">${h.ic?use('i-'+h.ic):''}${esc(h.n)}</button>`).join('');
+   let hm='';
+   for(let m=0;m<12;m++){const nd=new Date(YR,m+1,0).getDate();let r='';
+     for(let d=1;d<=31;d++){if(d>nd){r+='<span class="e"></span>';continue}
+       const key=k(YR,m,d);let c='';
+       if(key>TODAY)c='f';else if(key<F)c='n';
+       else if(one){const st=stOf(one,key);c=st==='good'?'good':st==='bad'?'bad':st==='mid'?'mid':''}
+       else{const sc=dayScore(key);c=sc.bad?'bad':sc.tot&&sc.done===sc.tot?'good':sc.done?'mid':''}
+       r+=`<button class="${c}${key===TODAY?' t':''}" data-k="${key}"${c==='f'||c==='n'?' disabled':''} aria-label="${d} ${MESI[m]}"></button>`}
+     hm+=`<div class="yr"><span>${MESI[m].slice(0,3)}</span><div class="dots" style="--n:31">${r}</div></div>`}
+   $('#yhm').innerHTML=hm;
+   $('#ylg').innerHTML=`<span><i style="background:var(--acc)"></i>${one?(one.p>0?'Fatto':'Nel limite'):'Tutto fatto'}</span><span><i style="background:var(--mute)"></i>${one?'Segnato':'In parte'}</span><span><i style="background:var(--bad)"></i>Eccesso</span>`;}
   $('#yRows').innerHTML=VH().map(h=>{
     const pts=[...Array(12)].map((_,m)=>{const r=ms(h,YR,m);return{v:r.days?mainNum(h,r):null,st:'',lab:`${MESI[m]} ${YR}`,days:r.days,r}});
     const real=pts.filter(x=>x.v!==null);
     const f=x=>isNum(h)?`${fmt(x.v)} ${h.t==='drinks'?'a settimana':'al giorno'}`:`${x.v} ${x.v===1?'giorno':'giorni'}${h.t==='tri'?' di sgarro':''}`;
     const head=real.length?(isNum(h)?`media dell'anno ${fmt(real.reduce((t,x)=>t+x.r.tot,0)/Math.max(1,real.reduce((t,x)=>t+x.r.days,0))*(h.t==='drinks'?7:1))} ${h.t==='drinks'?'a sett.':'al giorno'}`:`${real.reduce((t,x)=>t+x.v,0)} giorni nell'anno`):'nessun dato';
-    return hCard(h,head,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:true,lim:isNum(h)&&h.p<0&&h.L?(h.t==='drinks'?h.L*7:h.L):0,fmt:f,axis:(x,i)=>MESI[i][0]}));
+    let ext='';if(real.length>1){const hi=real.reduce((a,b)=>b.v>a.v?b:a),lo=real.reduce((a,b)=>b.v<a.v?b:a);const worse=(isNum(h)&&h.p<0)||h.t==='tri'||(h.t==='check'&&h.p<0);ext=worse?` · peggiore ${hi.lab.split(' ')[0].toLowerCase()}, migliore ${lo.lab.split(' ')[0].toLowerCase()}`:` · migliore ${hi.lab.split(' ')[0].toLowerCase()}`}
+    return hCard(h,head+ext,chartHTML(pts,{kind:isNum(h)?'line':'bar',num:true,lim:isNum(h)&&h.p<0&&h.L?(h.t==='drinks'?h.L*7:h.L):0,fmt:f,axis:(x,i)=>MESI[i][0]}));
   }).join('');
 }
 function goYear(dir,test){const y=YR+dir;if(y>now.getFullYear()||`${y}-12-31`<F)return false;if(test)return true;YR=y;countNext=true;render();return true}
@@ -872,7 +903,7 @@ const TI={diario:'Diario',sett:'Settimana',mese:'Mese',anno:'Anno',stat:'Statist
 let pv='diario',countNext=false;const ORD=['diario','sett','mese','anno','stat'];
 const PG=document.querySelector('.wrap'),TOPB=document.querySelector('.top'),stale={};
 function sec(v){return $('#v-'+v)}
-function setView(v){view=v;pv=v;$('#vt').textContent=TI[v];document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));TOPB.classList.toggle('sc',sec(v).scrollTop>8);if(stale[v]){countNext=true;render()}else if(v!=='diario')countUp(sec(v))}
+function setView(v){view=v;pv=v;$('#vt').textContent=TI[v];document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));TOPB.classList.toggle('sc',sec(v).scrollTop>8);if(stale[v])render()}
 function goTo(v,smooth=true){const i=ORD.indexOf(v);PG.scrollTo({left:i*PG.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});if(view!==v)setView(v)}
 function countUp(root){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -891,7 +922,7 @@ function render(){
   tb.forEach(b=>b.classList.toggle('on',b.dataset.v===view));
   const R={diario:rDiario,sett:rSett,mese:rMese,anno:rAnno,stat:rStat};R[view]();stale[view]=false;
   for(const v of ORD)if(v!==view)stale[v]=true;
-  clearTimeout(window._bgT);window._bgT=setTimeout(()=>{for(const v of ORD)if(stale[v]&&v!==view){const keep=view;view=v;R[v]();view=keep;stale[v]=false}},250);
+  clearTimeout(window._bgT);{const todo=ORD.filter(v=>v!==view);const step=()=>{if(PG._sc){window._bgT=setTimeout(step,250);return}const v=todo.shift();if(!v)return;if(stale[v]&&v!==view){const keep=view;view=v;R[v]();view=keep;stale[v]=false}window._bgT=setTimeout(step,40)};window._bgT=setTimeout(step,350)}
   if(countNext){countNext=false;if(view!=='diario')countUp($('#v-'+view))}
   last='';
   if(!$('#dsh').hidden)drawDrinks();
@@ -1019,11 +1050,17 @@ $('#toastU').addEventListener('click',()=>{if(!undo)return;const u=undo;undo=nul
  tb.addEventListener('touchstart',()=>{on=true},{passive:true});
  tb.addEventListener('touchmove',e=>{if(!on)return;e.preventDefault();pick(e.touches[0].clientX)},{passive:false});
  tb.addEventListener('touchend',()=>{on=false},{passive:true});}
+$('#yf').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(!b)return;yH=b.dataset.y;rAnno()});
+$('#yhm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sel=b.dataset.k;const d=parse(sel);Y=d.getFullYear();M=d.getMonth();sec('diario').scrollTop=0;goTo('diario')});
+{const r=$('#chips');let on=false;const pick=y=>{for(const b of r.querySelectorAll('[data-s]')){const q=b.getBoundingClientRect();if(y>=q.top&&y<q.bottom){if(b.dataset.s!==sh){sh=b.dataset.s;vSel=5;rStat()}return}}};
+ r.addEventListener('touchstart',()=>{on=true},{passive:true});
+ r.addEventListener('touchmove',e=>{if(!on)return;e.preventDefault();pick(e.touches[0].clientY)},{passive:false});
+ r.addEventListener('touchend',()=>{on=false},{passive:true});}
 render();
 {const t0=Date.now();let done=false;window.hideSplash=()=>{if(done)return;done=true;setTimeout(()=>{const s=$('#splash');if(!s)return;s.classList.add('out');setTimeout(()=>s.remove(),500)},Math.max(0,700-(Date.now()-t0)))};setTimeout(hideSplash,0)}
 /* ---------- pager: native scroll between tabs ---------- */
 {let tk=false;
- PG.addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;
+ PG.addEventListener('scroll',()=>{PG._sc=true;clearTimeout(PG._st);PG._st=setTimeout(()=>PG._sc=false,180);if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;
    const x=PG.scrollLeft/(PG.clientWidth||1);$('#ind').style.transform=`translateX(${x*100}%)`;
    const v=ORD[Math.max(0,Math.min(ORD.length-1,Math.round(x)))];
    if(v!==view)setView(v)})},{passive:true});
