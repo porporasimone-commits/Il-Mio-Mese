@@ -534,7 +534,9 @@ const parse=key=>{const[y,m,d]=key.split('-').map(Number);return new Date(y,m-1,
 const add=(key,n)=>{const d=parse(key);d.setDate(d.getDate()+n);return k(d.getFullYear(),d.getMonth(),d.getDate())};
 const fmt=n=>(Math.round(n*10)/10).toLocaleString('it-IT');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const now=new Date(),TODAY=k(now.getFullYear(),now.getMonth(),now.getDate());
+/* la giornata finisce alle 5 di notte: dalle 0 alle 5 conta ancora il giorno prima */
+const DAY_END=5,dayNow=()=>new Date(Date.now()-DAY_END*3600e3);
+const now=dayNow(),TODAY=k(now.getFullYear(),now.getMonth(),now.getDate());
 const valid=a=>Array.isArray(a)&&a.length&&a.every(h=>h&&h.id&&h.n&&h.t);
 
 let data={},H=DEF.map(h=>({...h})),START='2026-12-14';
@@ -896,10 +898,10 @@ function goYear(dir,test){const y=YR+dir;if(y>now.getFullYear()||`${y}-12-31`<F)
 /* ---------- orari ---------- */
 function hourCard(h){
   const hrs=new Array(24).fill(0),firsts=[];let days=0;
-  for(let i=0;i<90;i++){const key=add(TODAY,-i);if(key<F)break;const ts=((day(key).t)||{})[h.id];if(ts&&ts.length){days++;for(const x of ts){const hh=+String(x).slice(0,2);if(hh>=0&&hh<24)hrs[hh]++}firsts.push(String(ts.slice().sort()[0]))}}
+  for(let i=0;i<90;i++){const key=add(TODAY,-i);if(key<F)break;const ts=((day(key).t)||{})[h.id];if(ts&&ts.length){days++;for(const x of ts){const hh=+String(x).slice(0,2);if(hh>=0&&hh<24)hrs[hh]++}firsts.push(Math.min(...ts.map(x=>{const m=(+String(x).slice(0,2))*60+(+String(x).slice(3,5));return m<DAY_END*60?m+1440:m})))}}
   if(!days)return `<p class="ct">Orari<span>ultimi 3 mesi</span></p><p class="empty">Da ora l'app salva l'ora di ogni tocco. Qui vedrai in che fascia ${h.p>0?'lo fai':'ci cadi'} di più.</p>`;
   const pk=hrs.indexOf(Math.max(...hrs));
-  const avg=firsts.reduce((t,x)=>t+(+x.slice(0,2))*60+(+x.slice(3,5)),0)/firsts.length;
+  const avg=(firsts.reduce((t,x)=>t+x,0)/firsts.length)%1440;
   const fm=`${Math.floor(avg/60)}:${pad(Math.round(avg%60))}`;
   const pts=hrs.map((v,i)=>({v,st:i===pk?'good':'mid',lab:`dalle ${i} alle ${(i+1)%24||24}`}));
   return `<p class="ct">Orari<span>ultimi 3 mesi · ${days} ${days===1?'giorno':'giorni'}</span></p><div class="ins"><i></i><span>Soprattutto <b>tra le ${pk} e le ${(pk+1)%24||24}</b>${isNum(h)?`. La prima del giorno, in media, alle <b>${fm}</b>`:`, di solito verso le <b>${fm}</b>`}.</span></div>`
@@ -1049,7 +1051,7 @@ $('#addF').addEventListener('submit',e=>{
 
 /* ---------- speed: save at once when leaving, new day on reopen ---------- */
 function flushAll(){for(const key in timers)if(timers[key]){clearTimeout(timers[key]);fns[key]()}if(cfgT){clearTimeout(cfgT);cfgFn()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){flushAll();return}const d=new Date();if(k(d.getFullYear(),d.getMonth(),d.getDate())!==TODAY)location.reload()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){flushAll();return}const d=dayNow();if(k(d.getFullYear(),d.getMonth(),d.getDate())!==TODAY)location.reload()});
 window.addEventListener('pagehide',flushAll);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('#toastU').addEventListener('click',()=>{if(!undo)return;const u=undo;undo=null;setDay(u.key,u.prev);$('#toast').classList.remove('on')});
